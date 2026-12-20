@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, rimes 🎁</title>
+  <style>
+    :root {
+      --bg1: #16091d;
+      --bg2: #34113f;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.18);
+      --text: #fff7fc;
+      --muted: #f2cde6;
+      --accent: #ff5ca8;
+      --gold: #ffd166;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .gift-stage {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 38px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .gift-stage.hidden {
+      display: none;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .gift-btn {
+      margin: 18px auto 20px;
+      width: 148px;
+      height: 148px;
+      border: none;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ff7eb6, #d63384);
+      box-shadow: 0 18px 35px rgba(255, 92, 168, 0.45);
+      font-size: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+      transition: transform 0.2s ease;
+    }
+
+    .gift-btn:active {
+      transform: scale(0.93);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.04); }
+    }
+
+    .gift-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .gift-sub {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .letter-card {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-card.show {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .header-emoji {
+      text-align: center;
+      font-size: 44px;
+      margin-bottom: 10px;
+    }
+
+    .heading {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .message {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text);
+      text-align: left;
+      white-space: pre-line;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .replay-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 5;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="container">
+    <section class="gift-stage" id="giftStage">
+      <div class="tag">For rimes</div>
+      <button class="gift-btn" id="openBtn" aria-label="Open gift">🎁</button>
+      <h1 class="gift-title">Open 🎁</h1>
+      <p class="gift-sub">Tap the gift box to read your birthday surprise</p>
+    </section>
+
+    <article class="letter-card" id="letterCard">
+      <div class="header-emoji">🎂💝</div>
+      <h2 class="heading">Happy Birthday, rimes</h2>
+      <div class="message">Dear rimes, I wish you a happy birthday 🎉 💝 and many happy returns 😘. I’m sorry I couldn’t give you a gift 🎁 in person because of the distance between us 🌍. Please accept this simple message from me 💌. I want you to know that I think of you deeply ✨ and hope to be with you so we can build a better life together 🌸. I always picture myself with you, building a family and a life together under one roof 🏠. Finally, I love you so much 🫀😘. Abd errahman</div>
+      <button class="replay-btn" id="replayBtn">Close &amp; Wrap Again 🎁</button>
+    </article>
+  </main>
+
+  <script>
+    const heartsContainer = document.getElementById("hearts");
+    const heartIcons = ["💗", "💖", "✨", "💝", "🌸"];
+
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement("span");
+      h.className = "heart-float";
+      h.textContent = heartIcons[i % heartIcons.length];
+      h.style.left = Math.random() * 100 + "%";
+      h.style.fontSize = (16 + Math.random() * 14) + "px";
+      h.style.animationDuration = (7 + Math.random() * 7) + "s";
+      h.style.animationDelay = (Math.random() * 6) + "s";
+      heartsContainer.appendChild(h);
+    }
+
+    function launchConfetti() {
+      const colors = ["#ff5ca8", "#ffd166", "#72efdd", "#c77dff", "#ffffff"];
+      for (let i = 0; i < 55; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
+        c.style.animationDelay = (Math.random() * 0.5) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }
+    }
+
+    const giftStage = document.getElementById("giftStage");
+    const letterCard = document.getElementById("letterCard");
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      giftStage.classList.add("hidden");
+      letterCard.classList.add("show");
+      launchConfetti();
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => {
+      letterCard.classList.remove("show");
+      giftStage.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
